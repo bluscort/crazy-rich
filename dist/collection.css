@@ -1,0 +1,400 @@
+/* Membership Collection 2027 */
+:root {
+  --paper: #16131c;
+  --muted: #c5bdd2;
+  --rule: #ffffff30;
+  --head: clamp(72px, 6.3vw, 100px);
+  --space: clamp(80px, 7.2vw, 140px);
+  --gutter: max(5.7vw, calc((100vw - 1550px) / 2));
+}
+#club { overflow: clip; animation: appear .65s both }
+@keyframes appear { from { opacity: 0 } }
+#club h1:focus { outline: 0 }
+#club section { scroll-margin-top: var(--head) }
+#club img { display: block }
+#club p { max-width: 60ch }
+#club ul, #club ol, #club dl, dd, .features, blockquote { list-style: none; padding: 0; margin: 0 }
+#club h2 { font-size: clamp(3.8rem,6.25vw,7rem); letter-spacing: -.031em }
+#club h2 span { display: block; font-size: .66em; line-height: 1; margin-top: .09em }
+#club h3 { font-size: clamp(1.45rem,1.85vw,2rem) }
+.block {
+  padding: var(--space) var(--gutter);
+  font-size: clamp(1rem,1.2vw,1.35rem);
+  line-height: 1.5;
+}
+.split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6%; align-items: center }
+.purple { background: var(--purple); --rule: #ffffff4d }
+.lime { color: var(--lime) }
+.kicker, .eyebrow, .edition { font-weight: 700; font-size: .927rem; text-transform: uppercase; letter-spacing: .11em; margin-bottom: 1.45rem }
+.kicker { color: var(--muted) }
+.lead { font-size: clamp(1.25rem,1.65vw,1.9rem); font-weight: 500; line-height: 1.3 }
+h2 + .lead, .section-intro > p, #compare > p { margin-top: 1.55rem }
+.masthead.inside {
+  position: fixed;
+  top: 0;
+  height: var(--head);
+  padding-inline: var(--gutter);
+  background: #08070bf5;
+  backdrop-filter: blur(9px);
+  border-bottom: 1px solid #ffffff1f;
+  pointer-events: auto;
+}
+.inside .wordmark { font-size: clamp(1.25rem,1.7vw,2.1rem) }
+.main-nav { display: flex; align-items: center; gap: clamp(16px,2.1vw,40px); font-weight: 500; font-size: clamp(.91rem,1.08vw,1.175rem) }
+.main-nav a, .join-actions a { transition: color .2s }
+#menu-toggle, #mobile-menu { display: none }
+a.wordmark:not([href]) { cursor: default }
+
+.hero {
+  min-height: max(100svh, 49vw);
+  padding: var(--head) var(--gutter) 2.6vw;
+  position: relative;
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 4%;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.cover-text { animation: reveal .64s both; position: relative; z-index: 2 }
+.edition { color: var(--lime); margin-bottom: 1.7vw; font-size: clamp(.94rem,1.26vw,1.45rem); letter-spacing: .065em }
+.hero h1 { white-space: nowrap; font-size: min(10.04vw,11rem); letter-spacing: -.035em; margin-left: -.026em }
+.hero h1 span { display: block; font-size: .44em; letter-spacing: -.017em; margin-top: .1em }
+.cover-sub { font-size: clamp(1.06rem,1.54vw,1.73rem); margin: 1.65vw 0 2.5vw }
+.hero .cta, .join .cta { font-size: clamp(1.2rem,1.5vw,1.5rem); min-width: clamp(226px,18vw,318px) }
+.cover-art { position: relative; aspect-ratio: 1 }
+.cover-art img { position: relative; width: 100%; z-index: 1; animation: appear .8s both }
+.stripes {
+  display: block;
+  position: absolute;
+  width: 305%;
+  left: -163%;
+  top: 68%;
+  height: 13%;
+  transform: rotate(-12deg);
+  background: linear-gradient(var(--purple) 0 25%, transparent 25% 37.5%, #fff 37.5% 62.5%, transparent 62.5% 75%,var(--lime) 75%);
+}
+.signature { position: absolute; right: var(--gutter); bottom: 3.25vw; font-size: clamp(1rem,1.26vw,1.45rem); font-weight: 500 }
+.manifest .mascot { width: 83%; margin: auto }
+.manifest p + p { margin-top: 1.15em }
+.ruled > * { padding-block: .89em; border-block-start: 1px solid var(--rule) }
+.ruled > :last-child { padding-bottom: 0 }
+.principles div { display: grid; grid-template-columns: 37% 1fr; align-items: baseline }
+.principles dt,.service strong,.card-caption strong, .comparison thead th {
+  text-transform: uppercase;
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1;
+  font-size: clamp(1.25rem,1.63vw,1.83rem);
+}
+.about .lead { max-width: 41ch }
+#club .services { padding-top: 0 }
+.section-intro { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3.5vw }
+#club .section-intro p { max-width: 32ch; margin-bottom: .28em; font-size: 1.15em }
+.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(7px,.77vw,16px) }
+.service {
+  background: var(--paper);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(19px,1.9vw,38px);
+  transition: transform .26s, background .26s;
+  min-height: clamp(190px,15.8vw,276px);
+}
+.service:nth-child(1),.service:nth-child(5),.service:nth-child(8) { background: var(--purple) }
+.service:nth-child(4) { background: var(--deep) }
+.service img { width: clamp(42px,3.4vw,63px); margin-bottom: auto; padding-bottom: 1.3em }
+.service span { display: block; padding-top: .5em; line-height: 1.3 }
+.service:hover { background: var(--deep); transform: translateY(-4px) }
+.service:nth-child(4):hover { background: var(--purple) }
+#club .fees { margin-top: 1.5em }
+#club .transparency h2 { font-size: clamp(4rem,7.75vw,9rem) }
+
+.collection { display: grid; grid-template-columns: 32% 1fr; align-items: center; gap: 5% }
+#club .collection-intro h2 { font-size: clamp(3rem,4.83vw,5.4rem) }
+#club .collection-intro h2 span { margin-top: .26em; font-size: .59em; max-width: 13em; text-wrap: balance }
+#club .collection-intro h2 + p { margin: 1.55em 0; max-width: 31ch }
+.period { display: inline-flex; padding: 4px; border: 1px solid #ffffff4d; background: var(--paper) }
+.period button { min-width: 102px; padding: 11px 20px; color: var(--muted); font-weight: 700; font-size: 1rem }
+.period button[aria-pressed=true] { background: var(--purple); color: white }
+.period button:hover { color: white }
+.saving { font-size: .95em; margin-top: .85em; color: var(--lime) }
+.compare-link, .underlined { display: inline-block; font-weight: 700; margin-top: 1.5em; border-bottom: 2px solid currentColor; padding-block: 4px }
+.compare-link:hover,.underlined:hover,.join-actions a:hover { color: var(--lime) }
+.cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(34px,3.2vw,60px) 6% }
+.member-card { display: block; text-align: left; min-width: 0; -webkit-tap-highlight-color: transparent }
+.plate { display: block; position: relative; perspective: 1040px }
+.card-art {
+  position: relative; display: block;
+  border-radius: 4% / 6.3%;
+  transition: transform .46s cubic-bezier(.16,.76,.26,1), box-shadow .35s;
+  transform-style: preserve-3d;
+}
+.card-art img { width: 100%; aspect-ratio: 1600/1010; user-select: none; pointer-events: none }
+.card-art::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(ellipse 63% 90% at var(--light-x,50%) var(--light-y,50%),#fff7,transparent 75%);
+  opacity: 0; transition: opacity .35s;
+  mix-blend-mode: soft-light; pointer-events: none;
+}
+.tracking .card-art { transition: transform .12s ease-out; will-change: transform; box-shadow: 0 18px 36px #0007 }
+.tracking .card-art::after { opacity: 1 }
+.viewing .card-art { visibility: hidden }
+.card-caption { display: flex; align-items: baseline; justify-content: space-between; margin-top: .85em; gap: 6px }
+.card-caption strong { font-size: clamp(1.5rem,2.1vw,2.3rem); letter-spacing: -.025em }
+.rate { font-size: clamp(.94rem,1.13vw,1.2rem); white-space: nowrap }
+.rate b { font-size: 1.2em }
+.motto { color: var(--muted); font-size: .94em }
+#compare { margin-top: var(--space); padding-top: var(--space); border-top: 1px solid var(--rule) }
+.comparison { margin-top: 2.6em }
+.comparison table { width: 100%; border-collapse: collapse; text-align: center }
+.comparison td,.comparison th { width: 16.25%; padding: .88em .45em }
+.comparison tbody th { font-weight: 400 }
+.comparison tr > :first-child { width: 35%; text-align: left; padding-left: 0 }
+.comparison tr > :last-child { background: var(--purple) }
+.comparison tbody tr { border-block: 1px solid var(--rule) }
+.comparison tr:nth-last-child(-n+2) > * { font-weight: 700 }
+.dash { opacity: .5 }
+.check { font-weight: 900 }
+.small-note { color: var(--muted); font-size: .93em }
+#club .small-note { max-width: 83ch }
+#process { padding-top: 0 }
+#club .steps { margin-top: 3em; display: grid; grid-template-columns: repeat(4,1fr); gap: .7em }
+.steps li { background: var(--paper); padding: 1.65em }
+.steps li:last-child { background: var(--purple) }
+.steps li > span { font: 900 clamp(4.2rem,6vw,7.5rem)/1 var(--display); letter-spacing: -.04em; display: block; margin-bottom: .64em }
+.steps p { margin-top: .72em }
+.terms { background: white; color: var(--black); align-items: start }
+.terms details { border-top: 1px solid #08070b55 }
+.terms details:last-child { border-bottom: 1px solid #08070b55 }
+.terms summary { display: flex; align-items: center; justify-content: space-between; padding-block: 1em; font-weight: 700; cursor: pointer; color: #6113bd; list-style: none }
+.terms summary::-webkit-details-marker { display:none }
+.terms summary::after { content: '+'; font-weight: 400; font-size: 1.4em; line-height: 1 }
+.terms summary:focus-visible { outline-color: var(--purple) }
+.terms details[open] summary::after { content: '−' }
+.terms details p { padding-bottom: 1.2em }
+#club .join { grid-template-columns: 56% auto }
+.end-chip { width: 84%; margin-inline: auto 0 }
+.join-actions { display: flex; align-items: center; gap: 1.7em; margin-top: 2.3em }
+.qr img { width: 6.6em; height: auto }
+.join-actions div { display: grid; gap: .65em }
+.club-foot { border-top: 1px solid var(--rule); padding: 2.3em var(--gutter); gap: 22px }
+.club-foot .wordmark { font-size: 1.53rem }
+.club-foot span { color: var(--muted) }
+
+/* The front and reverse occupy the same plane, facing in opposite directions. */
+#level-view {
+  --foil: linear-gradient(125deg,#36105e,#8c44f3,#3c1082);
+  --ink: white;
+  --tint: #35145b;
+  background: transparent;
+  width: min(860px,93vw);
+  padding: 0;
+  border: none;
+  overflow: visible;
+  max-height: none;
+  perspective: 1450px;
+}
+#level-view[data-tier="Bronze"] { --foil: linear-gradient(135deg,#965333,#f0be98,#a85e32); --ink:#180c05; --tint:#3c2316 }
+#level-view[data-tier="Silver"] { --foil: linear-gradient(135deg,#999ea4,#f2f3f5,#9b9da2); --ink:#08070b; --tint:#282a30 }
+#level-view[data-tier="Gold"] { --foil: linear-gradient(135deg,#a87b25,#ffe39d,#cb9638); --ink:#180e04; --tint:#3d2c14 }
+#level-view::backdrop { animation: appear .36s both }
+#level-view.returning::backdrop { animation: dim-out .41s both }
+@keyframes dim-out { to { opacity: 0 } }
+.flip { position: relative; transform-style: preserve-3d; transform: rotateY(180deg) }
+.flip-front, .reverse { -webkit-backface-visibility: hidden; backface-visibility: hidden }
+.flip-front { position: absolute; width: 100%; top: 50%; left: 0; transform: translateY(-50%); pointer-events: none }
+.reverse {
+  transform: rotateY(180deg);
+  background: linear-gradient(134deg,var(--tint),var(--paper) 43%,var(--black));
+  border-radius: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 91dvh;
+  box-shadow: inset 0 0 0 1px #ffffff45;
+  position: relative;
+  line-height: 1.37;
+}
+.level-title {
+  color: var(--ink);
+  background: var(--foil);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 32px 80px 32px 38px;
+}
+.level-title h2 { font-size: clamp(3rem,6vw,5rem); margin: 0; letter-spacing: -.027em }
+.price-list { text-align: right; font-size: 1rem; white-space: nowrap; line-height: 1.5 }
+.price-list .primary { font-size: 1.32rem; font-weight: 500 }
+.reverse .dismiss { color: var(--ink); top: 16px; right: 13px; z-index: 2 }
+.reverse .dismiss:focus-visible { outline-color: currentColor; outline-offset: -5px }
+.reverse .dismiss:hover { transform: rotate(90deg) }
+.level-content { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: 2em; padding: 36px 38px }
+.level-intro h3 { font-size: 1.7rem; letter-spacing: -.018em; line-height: 1 }
+.level-description { margin: .65em 0 1.4em }
+.level-intro blockquote { border-left: 3px solid var(--purple); padding-left: 14px; font-size: 1rem }
+.level-intro small { display: block; color: var(--muted); margin-bottom: 6px; font-size: .875rem }
+.features li { position: relative; padding: 10px 0 10px 23px; border-top: 1px solid var(--rule) }
+.features li:first-child { border-top: 0; padding-top: 0 }
+.features li:last-child { padding-bottom: 0 }
+.features li::before { content: '✓'; font-weight: 700; position: absolute; left: 0 }
+.level-foot { margin: 0 38px; padding: 24px 0 30px; display: flex; justify-content: space-between; align-items: center; gap: 1.4em; border-top: 1px solid var(--rule) }
+.level-foot strong { display: block; font-weight: 500 }
+#level-view[data-tier="Diamond"] .tag { color: var(--lime) }
+.level-foot span { color: var(--muted); font-size: .875rem }
+.level-foot .cta { white-space: nowrap; padding-inline: 1.5em; min-height: 54px }
+
+@media (min-width: 761px) {
+  .stripes { top: calc(62% + 5.7rem) }
+  #club .hero { min-height: max(100svh, min(52vw, 900px)) }
+  .inside .wordmark { cursor: pointer }
+}
+@media (min-width: 1800px) {
+  .stripes { width: 180vw; left: 50%; top: 68%; transform: translateX(-50%) rotate(-12deg) }
+
+}
+@media (max-width: 1150px) {
+  .main-nav { gap: 1.3vw }
+  .collection { grid-template-columns: 30% 1fr; gap: 4% }
+  .cards { column-gap: 5% }
+  .service-grid, #club .steps { grid-template-columns: repeat(2,1fr) }
+  .service { min-height: 196px; padding: 1.5em }
+  .steps li { display: flex; align-items: center; gap: 1.4em }
+  .steps li > span { margin: 0 }
+}
+@media (max-width: 960px) {
+  :root { --head: 72px; --gutter: 5vw }
+  #club .hero { min-height: clamp(640px,100svh,825px) }
+  .main-nav { display: none }
+  #menu-toggle { display: flex }
+  #mobile-menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    padding: 12px var(--gutter);
+    background: var(--black);
+    border-top: 3px solid var(--purple);
+    box-shadow: 0 12px 48px #000b;
+    animation: reveal .2s both;
+    overflow: auto; max-height: calc(100dvh - var(--head));
+  }
+  #mobile-menu > * { padding: 13px 0; text-align: left; font-weight: 500 }
+  #mobile-menu > * + * { border-top: 1px solid #fff3 }
+  .collection { display: block }
+  .cards { margin-top: 2.3em }
+  .collection-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; align-items: start }
+  .collection-intro .kicker, .collection-intro h2, .collection-intro h2 + p { grid-column: 1; margin: 0 }
+  #club .collection-intro h2 + p { margin: .25em 0 0 }
+  .collection-intro .period, .saving, .compare-link { grid-column: 2; justify-self: start; margin: 0 }
+  .collection-intro .period { grid-row: 1; margin-top: 0 }
+  .collection-intro .kicker { align-self: center }
+  .saving { grid-row: 2; align-self: start }
+  .compare-link { grid-row: 3 }
+  .principles div { grid-template-columns: 1fr; gap: .4em }
+  #club h2 { font-size: 6.2vw }
+  .terms .lead { font-size: 1.15em }
+  .about { gap: 4% }
+  .reverse { border-radius: 18px }
+  .level-content { gap: 1.6em; padding: 25px }
+  .level-foot { margin-inline: 25px }
+  .level-title { padding-left: 25px }
+  .cover-sub { font-size: 1rem }
+}
+@media (max-width: 760px) {
+  :root { --space: clamp(56px,12vw,78px); --head: 65px; --gutter: 6vw }
+  .inside .wordmark { font-size: 1.21rem }
+  .hero {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(28px,4.6svh,49px);
+    padding: calc(var(--head) + 28px) var(--gutter) 36px;
+  }
+  .cover-art { order: -1; width: min(78vw,42svh,395px) }
+  .stripes { width: 235vw; left: 50%; top: 58%; transform: translateX(-50%) rotate(-12deg); height: 11% }
+  .cover-text { width: min(100%,490px); position: relative }
+  .hero h1 { font-size: min(18.65vw,6.5rem) }
+  .cover-sub { margin: 14px 0 23px; font-size: clamp(.89rem,3.9vw,1.15rem) }
+  .hero .cta { width: 100%; min-height: 54px }
+  .signature { display: none }
+  .edition, .kicker { margin-bottom: 14px; font-size: .87rem }
+  .split, #club .join { grid-template-columns: minmax(0,1fr); gap: 30px }
+  #club h2 { font-size: clamp(2.85rem,11.4vw,5.2rem) }
+  .manifest .mascot { margin: 0; width: clamp(115px,35vw,180px) }
+  .section-intro, .collection-intro { display: block }
+  .section-intro { margin-bottom: 1.45em }
+  #club .section-intro p { margin-top: 1em; font-size: 1.05rem }
+  .principles div { grid-template-columns: 36% 1fr; gap: 4% }
+  .principles dt { font-size: clamp(1rem,3.85vw,1.25rem) }
+  .service-grid { gap: 6px }
+  .service { padding: clamp(11px, 3.2vw, 24px); min-height: 174px; justify-content: flex-start }
+  .service strong { font-size: clamp(1rem,4.2vw,1.42rem); line-height: 1.05 }
+  .service span { font-size: 1rem }
+  .service img { margin-bottom: 0; width: 36px; padding-bottom: 1.6em }
+  #club .transparency h2 { font-size: clamp(3rem,13vw,5.4rem) }
+  #club .collection-intro h2 { font-size: clamp(3rem,12vw,5rem) }
+  #club .collection-intro h2 + p { margin: 1.2em 0 0; max-width: 41ch }
+  .collection-intro .kicker { margin-bottom: .85em }
+  .collection-intro .period { margin-top: 1.5em }
+  .saving { margin-top: 12px }
+  .compare-link { margin-top: 10px }
+  .card-caption strong { font-size: 1.35rem }
+  .rate { font-size: .9rem }
+  .motto { font-size: .92rem }
+  .comparison { margin-top: 1.6em }
+  .comparison table { display: block; font-size: 1rem }
+  .comparison thead,.comparison tbody { display: block }
+  .comparison tr { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) }
+  .comparison tr > :first-child { grid-column: 1 / -1; text-align: center; padding: 10px 2px 0; font-size: .95rem }
+  .comparison thead td { display: none }
+  .comparison tr > :last-child { background: none }
+  .comparison tr > :last-child:not(:first-child) { background: var(--purple) }
+  .comparison tbody tr { border-bottom: 0 }
+  .comparison thead th { font-size: clamp(.93rem,4.1vw,1.2rem) }
+  .comparison td, .comparison th,.comparison tr > :first-child { width: auto }
+  .comparison td,.comparison th { padding: 10px 1px; font-size: clamp(.875rem,3.88vw,1.05rem) }
+  .comparison tbody td:last-child { margin-top: 5px; padding-top: 5px }
+  #club .steps { grid-template-columns: 1fr; margin-top: 1.8em }
+  .steps li { padding: 1.4em 1.1em; gap: 1.25em }
+  .steps li > span { font-size: 3.4rem }
+  .join-actions { gap: 1.15em }
+  .qr { display: none }
+  .join-actions div { width: 100% }
+  .end-chip { width: min(50vw,245px); min-width: 160px; margin: 0; grid-row: 1 }
+  .club-foot { padding-block: 2em; flex-wrap: wrap }
+  .club-foot .wordmark { font-size: 1.2rem }
+  .club-foot span { order: 3; width: 100% }
+  .level-title { padding: 1.5em 1.25em 1.4em; gap: .5em; align-items: start; flex-direction: column }
+  .level-title h2 { font-size: 2.65rem; padding-right: 28px }
+  .price-list { display: flex; gap: 1.1em; align-items: baseline; flex-wrap: wrap; row-gap: 0 }
+  .price-list,.price-list .primary { font-size: .98rem }
+  .level-content { display: flex; flex-direction: column; gap: 17px; padding: 20px }
+  .level-intro { display: contents }
+  .level-intro h3 { font-size: 1.4rem }
+  .level-description { margin: -10px 0 0 }
+  .level-intro blockquote { order: 2 }
+  .features { width: 100% }
+  .level-foot { flex-direction: column; align-items: stretch; gap: 1em; margin-inline: 20px; padding-block: 16px 20px }
+  .level-foot span { display: block; margin-top: 4px }
+  .reverse .dismiss { right: 8px; top: 8px }
+  .reverse { max-height: 92dvh }
+}
+@media (max-width: 590px) {
+  .cards { grid-template-columns: 1fr; gap: 2.3em }
+  .card-caption strong { font-size: 1.65rem }
+  .rate { font-size: 1rem }
+}
+@media (max-width: 365px) {
+  .principles div { grid-template-columns: 1fr }
+  .service-grid { grid-template-columns: 1fr }
+  .service { min-height: 150px; padding: 16px }
+  .service span { font-size: 1rem }
+  .comparison td, .comparison th { font-size: .85rem }
+  .comparison thead th { font-size: .875rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  #level-view::backdrop, #level-view.returning::backdrop { animation: none }
+}

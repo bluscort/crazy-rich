@@ -280,115 +280,7 @@ button { transition: color .2s, background-color .2s, transform .2s }
 @keyframes exitScene { to { opacity: 0; transform: scale(1.055) } }
 noscript { position: absolute; bottom: 10px; width: 100%; text-align: center }
 
-/* The club */
-#club { animation: appear .66s both; overflow: clip }
-@keyframes appear { from { opacity: 0 } }
-.main-nav { display: flex; align-items: center; gap: clamp(25px, 3vw, 64px); font-weight: 500; font-size: 1rem }
-.main-nav a { transition: color .2s }
-#menu-toggle, #mobile-menu { display: none }
-#club h1:focus { outline: 0 }
-.hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: max(630px,100svh);
-  padding: 124px var(--gutter) 88px;
-  background: linear-gradient(180deg, #08070b96, transparent 25%,transparent 80%, #08070ba1),
-              linear-gradient(90deg, #08070b8c, transparent 68%),
-              url(assets/boulevard.webp) center center / cover no-repeat;
-}
-.hero-copy { width: 55%; animation: reveal .75s .08s both }
-.eyebrow {
-  font-size: .925rem;
-  line-height: 1.3;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .145em;
-}
-.hero h1 { font-size: clamp(5rem,8.9vw,10.1rem); letter-spacing: -.032em; margin: .22em 0 .34em }
-.hero h1 span { display: block }
-.hero .cta, .about .cta { min-width: 250px }
-.bands {
-  position: absolute;
-  width: min(54%, 930px);
-  height: clamp(55px, 5vw, 96px);
-  background: linear-gradient(to bottom, var(--purple) 0 46.15%, transparent 46.15% 61.5%, #fff 61.5% 76.9%, transparent 76.9% 92.3%, var(--lime) 92.3%);
-  right: -2vw;
-  bottom: 0;
-  transform: rotate(-12deg);
-  transform-origin: 50% 50%;
-}
-.services { position: relative; padding: clamp(112px,10vw,200px) var(--gutter) }
-h2 { font-size: clamp(3rem, 6.4vw, 7.4rem); letter-spacing: -.025em; text-wrap: balance }
-.showcase {
-  display: grid;
-  grid-template-columns: 1.06fr 1fr;
-  align-items: center;
-  gap: 5.5%;
-  margin-top: clamp(38px,5vw,80px);
-}
-.service-art {
-  position: relative;
-  height: 100%;
-  min-height: clamp(410px, 36vw, 635px);
-  overflow: hidden;
-  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
-}
-.photo {
-  position: absolute;
-  width: 100%; height: 100%;
-  inset: 0;
-  opacity: 0;
-  transition: opacity .36s, transform .66s;
-  transform: scale(1.06);
-  background: url(assets/services.webp) no-repeat;
-  background-size: auto 202%;
-}
-.photo.active { opacity: 1; transform: scale(1) }
-.photo[data-scene="jet"] { background-position: 6% 0 }
-.photo[data-scene="casino"] { background-position: 94% 0 }
-.photo[data-scene="auto"] { background-position: 6% 100% }
-.photo[data-scene="watch"] { background-position: 94% 100% }
-.offer { border-top: 1px solid #ffffff42 }
-.offer:last-child { border-bottom: 1px solid #ffffff42 }
-.offer h3 { font-size: clamp(1.8rem, 3.25vw, 3.65rem); letter-spacing: -.018em }
-.offer h3 button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  text-transform: inherit;
-  letter-spacing: inherit;
-  text-align: left;
-  padding: .55em 0;
-}
-.offer h3 button[aria-expanded=true] { cursor: default }
-.offer h3 button[aria-expanded=false] { color: #b4afbd }
-.offer h3 button:hover { color: white }
-.offer i { position: relative; width: .65em; height: .65em; flex: none }
-.offer i::before, .offer i::after { content: ''; position: absolute; background: currentColor; width: 100%; height: 2px; left: 0; top: 50% }
-.offer i::after { transform: rotate(90deg); transition: transform .28s }
-.offer [aria-expanded=true] i::after { transform: rotate(0) }
-.detail { padding-bottom: clamp(25px, 2.5vw, 44px); animation: reveal .36s both }
-.detail p, .about p:not(.eyebrow) { max-width: 32em; font-size: clamp(1.06rem,1.3vw,1.35rem); line-height: 1.48 }
-.detail p { color: #d2cfd9; min-height: 4.44em }
-.detail button { display: block; font-weight: 700; font-size: 1.0625rem; border-bottom: 2px solid; margin-top: 1.3em; color: var(--lime); padding-block: 3px }
-.detail button:hover { color: white }
-.about {
-  background: var(--purple);
-  padding: clamp(69px,8.2vw,160px) var(--gutter);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8%;
-}
-.about-copy { width: 58% }
-.about h2 { margin: .36em 0 .42em; font-size: clamp(3.1rem, 5.8vw, 6.85rem) }
-.about p + p { margin-top: .78em }
-.about .cta { margin-top: 2em }
-.about img { display: block; width: 34% }
-.club-foot { min-height: 164px; gap: 24px; padding-inline: var(--gutter) }
-.club-foot [data-logout] { font-weight: 500; font-size: 1rem }
+/* Contact form */
 dialog {
   position: fixed;
   inset: 0;
@@ -400,12 +292,12 @@ dialog {
   border: 1px solid #ffffff38;
   border-top: 6px solid var(--purple);
 }
-dialog[open] { animation: reveal .25s both }
+#contact[open] { animation: reveal .25s both }
 dialog::backdrop { background: #030206cf; backdrop-filter: blur(8px) }
 .dismiss { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px }
 .dismiss:hover { color: var(--lime) }
 dialog .eyebrow { font-size: .825rem; color: #cbc6d4 }
-dialog h2 { font-size: clamp(2.3rem, 5.6vw, 3.75rem); margin: .32em 0 .57em }
+#contact h2 { font-size: clamp(2.3rem, 5.6vw, 3.75rem); margin: .32em 0 .57em }
 dialog label { font-weight: 500 }
 dialog textarea {
   display: block;
@@ -418,20 +310,10 @@ dialog textarea {
   padding: 12px;
 }
 dialog form p { color: #ccc8d6; font-size: .9375rem }
-dialog .cta { width: 100%; margin-top: 1.25em; padding-inline: .8em }
+#contact .cta { width: 100%; margin-top: 1.25em; padding-inline: .8em }
 
 @media (min-width: 1950px) and (min-aspect-ratio: 2/1) {
   .stage { width: 1950px; mask-image: radial-gradient(ellipse at 50% 26%,#000 55%,transparent 82%) }
-}
-@media (max-width: 960px) {
-  .main-nav { gap: 22px }
-  .showcase { grid-template-columns: 1fr 1.1fr; gap: 4.5% }
-  .about h2 { font-size: 5.9vw }
-  .about { gap: 5% }
-  .about-copy { width: 61% }
-  .hero { background-position: 55% center }
-  .hero-copy { width: 70% }
-  .hero h1 { font-size: 10.8vw }
 }
 @media (max-width: 760px) {
   :root { --edge: 5.2vw; --gutter: 6vw }
@@ -460,50 +342,6 @@ dialog .cta { width: 100%; margin-top: 1.25em; padding-inline: .8em }
   .entry-foot { justify-content: center; bottom: max(3.8svh, env(safe-area-inset-bottom)) }
   .entry-foot a { font-size: .9rem; color: #e3dfea; padding: 6px }
   .entry-foot .icon { width: 17px }
-  #menu-toggle { display: flex }
-  .main-nav { display: none }
-  #mobile-menu {
-    position: absolute;
-    inset: calc(100% + 12px) var(--edge) auto;
-    display: grid;
-    padding: 12px 24px;
-    background: var(--black);
-    border-top: 3px solid var(--purple);
-    box-shadow: 0 12px 48px #000b;
-    animation: reveal .2s both;
-  }
-  #mobile-menu > * { padding: 14px 0; text-align: left; font-weight: 500 }
-  #mobile-menu > * + * { border-top: 1px solid #fff3 }
-  .hero {
-    background: linear-gradient(to bottom,#08070b 0%, #08070b 25%,transparent 53%, transparent 86%,#08070b),
-                url(assets/boulevard.webp) 79% bottom / auto 75% no-repeat;
-    min-height: max(690px, 100svh);
-    align-items: stretch;
-    padding-block: max(112px, 13svh) max(104px, 13svh);
-  }
-  .hero-copy { display: flex; flex-direction: column; width: 100%; align-items: flex-start }
-  .hero h1 { font-size: min(16.2vw,10.3svh); margin: .22em 0 auto }
-  .eyebrow { font-size: .825rem; letter-spacing: .105em }
-  .hero .cta, .about .cta { width: 100%; min-width: 0; min-height: 54px; font-size: 1.13rem }
-  .bands { width: 76%; bottom: 0; height: 37px }
-  .services { padding-block: 76px }
-  .showcase { display: block; margin-top: 34px }
-  .service-art { min-height: unset; height: auto; aspect-ratio: 1.52; margin-bottom: 24px; clip-path: polygon(0 0, 100% 0, 100% 87%,0 100%) }
-  .photo { background-size: 205% auto }
-  .photo[data-scene="jet"] { background-position: 0 0 }
-  .photo[data-scene="casino"] { background-position: 100% 0 }
-  .photo[data-scene="auto"] { background-position: 0 100% }
-  .photo[data-scene="watch"] { background-position: 100% 100% }
-  .offer h3 { font-size: clamp(1.54rem,6.8vw,2.15rem) }
-  .offer h3 button { padding-block: 21px }
-  .detail p { min-height: unset }
-  .about { flex-direction: column-reverse; align-items: flex-start }
-  .about img { width: 26%; margin-bottom: 30px }
-  .about-copy { width: 100% }
-  .about h2 { font-size: clamp(2.3rem, 11vw, 4rem) }
-  .club-foot { min-height: 0; padding-block: 42px; flex-wrap: wrap }
-  .club-foot .wordmark { width: 100% }
-  .club-foot .tg { font-size: .875rem }
 }
 @media (max-width: 760px) and (max-height: 720px) {
   #entrance { --base: calc(var(--height) * .575); --width: min(94vw,calc(var(--height) * .57)) }

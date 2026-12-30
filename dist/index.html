@@ -11,7 +11,10 @@
   <link rel="preload" href="assets/machine.webp" as="image">
   <link rel="preload" href="assets/symbols.webp" as="image">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="collection.css">
+  <script src="collection.js" defer></script>
   <script src="club.js" defer></script>
+  <script src="cards.js" defer></script>
   <script src="slot.js" defer></script>
 </head>
 <body>
@@ -36,10 +39,13 @@
   </svg>
 
   <header id="masthead" class="masthead">
-    <div class="wordmark" lang="en"><img src="assets/lucky-devil.svg" alt="">CRAZY RICH</div>
+    <a class="wordmark" lang="en"><img src="assets/lucky-devil.svg" alt="">CRAZY RICH</a>
     <nav class="main-nav" hidden>
+      <a href="#about" data-i18n="about">Кто мы</a>
       <a href="#services" data-i18n="services">Услуги</a>
-      <a href="#about" data-i18n="about">О клубе</a>
+      <a href="#membership" data-i18n="membership">Клубные карты</a>
+      <a href="#process" data-i18n="process">Как это работает</a>
+      <a href="#terms" data-i18n="terms">Условия</a>
       <button data-contact="personal" data-i18n="concierge">Консьерж</button>
     </nav>
     <div class="utilities">
@@ -56,8 +62,11 @@
       </button>
     </div>
     <nav id="mobile-menu" hidden>
+      <a href="#about" data-i18n="about">Кто мы</a>
       <a href="#services" data-i18n="services">Услуги</a>
-      <a href="#about" data-i18n="about">О клубе</a>
+      <a href="#membership" data-i18n="membership">Клубные карты</a>
+      <a href="#process" data-i18n="process">Как это работает</a>
+      <a href="#terms" data-i18n="terms">Условия</a>
       <button data-contact="personal" data-i18n="concierge">Консьерж</button>
       <button data-logout data-i18n="exit">Выйти</button>
     </nav>
@@ -124,43 +133,150 @@
 
   <main id="club" hidden>
     <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow" data-i18n="privateClub">Закрытый консьерж-клуб</p>
-        <h1 tabindex="-1"><span data-i18n="devil">Дьявол</span> <span data-i18n="works">работает</span> <span data-i18n="forYou">на вас.</span></h1>
-        <button data-contact="join" class="cta" data-i18n="join">Вступить в клуб</button>
+      <div class="cover-text">
+        <p class="edition" lang="en">2027 Edition</p>
+        <h1 tabindex="-1" lang="en">Crazy Rich <span>Membership Collection</span></h1>
+        <p lang="en" class="cover-sub">Private Concierge &amp; Lifestyle Management</p>
+        <a class="cta" href="#membership" data-i18n="choose">Выбрать карту</a>
       </div>
-      <div class="bands" aria-hidden="true"></div>
+      <div class="cover-art" aria-hidden="true">
+        <i class="stripes"></i>
+        <img src="assets/collection/chip.svg" alt="">
+      </div>
+      <p class="signature" lang="en">Fortune favors the crazy.</p>
     </section>
-    <section id="services" class="services">
-      <h2 data-i18n="clubServices">Услуги клуба</h2>
-      <div class="showcase">
-        <div class="service-art" aria-hidden="true">
-          <div class="photo active" data-scene="jet"></div>
-          <div class="photo" data-scene="casino"></div>
-          <div class="photo" data-scene="auto"></div>
-          <div class="photo" data-scene="watch"></div>
+
+    <section class="manifest block purple split">
+      <img class="mascot" src="assets/collection/lucky-violet.svg" alt="">
+      <div>
+        <h2 lang="en">The new<br>luxury</h2>
+        <p class="lead lime" lang="en">Luxury is no longer about ownership.<br>It’s about freedom.</p>
+        <p data-i18n="freedom"></p>
+        <p data-i18n="time"></p>
+      </div>
+    </section>
+
+    <section id="about" class="about block split">
+      <div>
+        <p class="kicker" data-i18n="about"></p>
+        <h2 lang="en">Your world.<br><span>Our responsibility.</span></h2>
+        <p class="lead" data-i18n="who"></p>
+      </div>
+      <dl class="principles ruled"></dl>
+    </section>
+
+    <section id="services" class="block services">
+      <div class="section-intro">
+        <h2 lang="en">The world<br>is your menu.</h2>
+        <p data-i18n="eight"></p>
+      </div>
+      <div class="service-grid"></div>
+    </section>
+
+    <section class="transparency block purple split">
+      <div>
+        <h2 lang="en">No hidden<br>markups.</h2>
+        <p class="lead lime" lang="en">Just membership.</p>
+      </div>
+      <div>
+        <p class="lead" data-i18n="noFees"></p>
+        <ul class="ruled fees"></ul>
+      </div>
+    </section>
+
+    <section id="membership" class="block">
+      <div class="collection">
+        <div class="collection-intro">
+          <p class="kicker" data-i18n="membership"></p>
+          <h2 lang="en">Four levels.<span>One extraordinary world.</span></h2>
+          <p data-i18n="turn"></p>
+          <div class="period" role="group">
+            <button data-cycle="month" aria-pressed="true" data-i18n="month"></button>
+            <button data-cycle="year" aria-pressed="false" data-i18n="year"></button>
+          </div>
+          <p class="saving" data-i18n="deal"></p>
+          <a href="#compare" class="compare-link" data-i18n="compare"></a>
         </div>
-        <div class="offers"></div>
+        <div class="cards"></div>
+      </div>
+      <section id="compare">
+        <h2 lang="en">Find your level.</h2>
+        <p data-i18n="each"></p>
+        <div class="comparison" tabindex="0" role="region"><table></table></div>
+        <p class="small-note" data-i18n="separate"></p>
+      </section>
+    </section>
+
+    <section id="process" class="block">
+      <h2 lang="en">One message.<br>Consider it done.</h2>
+      <ol class="steps"></ol>
+    </section>
+
+    <section class="ideas block purple split">
+      <div>
+        <h2 lang="en">Got a<br>crazy idea?</h2>
+        <p class="lead lime" lang="en">Your imagination. Our execution.</p>
+      </div>
+      <div>
+        <ul class="ruled wishes"></ul>
+        <button class="underlined" data-contact="idea" data-i18n="idea"></button>
       </div>
     </section>
-    <section id="about" class="about">
-      <div class="about-copy">
-        <p class="eyebrow" data-i18n="about">О клубе</p>
-        <h2 data-i18n="big">Клуб тех, кто играет по-крупному.</h2>
-        <p data-i18n="how"></p>
-        <p data-i18n="process"></p>
-        <button class="cta" data-contact="join" data-i18n="join">Вступить в клуб</button>
+
+    <section id="terms" class="terms block split">
+      <div>
+        <h2 lang="en">Membership<br>terms</h2>
+        <p class="lead" data-i18n="contract"></p>
       </div>
-      <img src="assets/lucky-devil.svg" alt="">
+      <div class="terms-list"></div>
+    </section>
+
+    <section class="join block split">
+      <div>
+        <h2 lang="en">The world<br>on your terms.</h2>
+        <div class="join-actions">
+          <a class="qr" href="https://t.me/CRAZZZY_RICH" target="_blank" rel="noopener noreferrer"><img src="assets/collection/qr.svg" alt="Telegram"></a>
+          <div>
+            <button class="cta" data-contact="join" data-i18n="join"></button>
+            <a href="https://t.me/CRAZZZY_RICH" target="_blank" rel="noopener noreferrer">t.me/CRAZZZY_RICH</a>
+          </div>
+        </div>
+      </div>
+      <img class="end-chip" src="assets/collection/chip.svg" alt="">
     </section>
     <footer class="club-foot">
       <a class="wordmark" href="#home" lang="en"><img src="assets/lucky-devil.svg" alt="">CRAZY RICH</a>
-      <a class="tg" href="https://t.me/CRAZZZY_RICH" target="_blank" rel="noopener noreferrer">
-        <svg class="icon" aria-hidden="true"><use href="#telegram"/></svg>@CRAZZZY_RICH
-      </a>
+      <span lang="en">Fortune favors the crazy.</span>
       <button data-logout data-i18n="exit">Выйти</button>
     </footer>
   </main>
+
+  <dialog id="level-view" aria-labelledby="level-name">
+    <div class="flip">
+      <img class="flip-front" alt="">
+      <article class="reverse">
+        <button class="dismiss" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+        <div class="level-title">
+          <h2 lang="en" id="level-name"></h2>
+          <div class="price-list"></div>
+        </div>
+        <div class="level-content">
+          <div class="level-intro">
+            <h3 lang="en"></h3>
+            <p class="level-description"></p>
+            <blockquote></blockquote>
+          </div>
+          <ul class="features"></ul>
+        </div>
+        <div class="level-foot">
+          <div><strong lang="en" class="tag"></strong><span data-i18n="feesNote"></span></div>
+          <button class="cta" id="join-level"></button>
+        </div>
+      </article>
+    </div>
+  </dialog>
+
+
 
   <dialog id="contact" aria-labelledby="request-title">
     <button class="dismiss" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
