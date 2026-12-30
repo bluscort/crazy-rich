@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08070b">
+  <meta name="description" content="CRAZY RICH — закрытый консьерж-клуб. Частная авиация, казино, автомобили и часы.">
+  <title>CRAZY RICH — Закрытый консьерж-клуб</title>
+  <link rel="icon" href="assets/lucky-devil.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/stage.webp" as="image">
+  <link rel="preload" href="assets/machine.webp" as="image">
+  <link rel="preload" href="assets/symbols.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="club.js" defer></script>
+  <script src="slot.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true">
+    <symbol id="telegram" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M21.92 3.45c.4.37.25 1.31.16 2.03-.37 3.04-1.85 12.28-2.38 14.64-.4 1.8-1.32 1.67-2.36 1.08l-6.02-4.39c-1.33-.91-1.02-1.53-.21-2.32l6.11-6c.38-.38.12-.72-.31-.44L8.3 13.59c-.75.5-1.49.74-2.6.42L1.64 12.7c-1.4-.47-1.17-1.34.31-1.94L19.9 3.38c.87-.38 1.63-.36 2.02.07Z"/>
+    </symbol>
+    <symbol id="sound" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4v14l-5-4H3zM16 8.4a5.4 5.4 0 0 1 0 7.2M19 5.5a9.5 9.5 0 0 1 0 13"/>
+    </symbol>
+    <symbol id="mute" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24">
+      <rect x="4.5" y="10" width="15" height="11" rx="2"/>
+      <path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5V17"/>
+    </symbol>
+    <symbol id="eye" viewBox="0 0 24 24">
+      <path d="M2 12s3.4-7 10-7 10 7 10 7-3.4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+
+  <header id="masthead" class="masthead">
+    <div class="wordmark" lang="en"><img src="assets/lucky-devil.svg" alt="">CRAZY RICH</div>
+    <nav class="main-nav" hidden>
+      <a href="#services" data-i18n="services">Услуги</a>
+      <a href="#about" data-i18n="about">О клубе</a>
+      <button data-contact="personal" data-i18n="concierge">Консьерж</button>
+    </nav>
+    <div class="utilities">
+      <div class="languages">
+        <button data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+        <span aria-hidden="true">/</span>
+        <button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button id="audio-toggle" class="tool" aria-pressed="true" aria-label="Звук автомата">
+        <svg class="icon" aria-hidden="true"><use href="#sound"/></svg>
+      </button>
+      <button id="menu-toggle" class="tool" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" hidden>
+      <a href="#services" data-i18n="services">Услуги</a>
+      <a href="#about" data-i18n="about">О клубе</a>
+      <button data-contact="personal" data-i18n="concierge">Консьерж</button>
+      <button data-logout data-i18n="exit">Выйти</button>
+    </nav>
+  </header>
+
+  <main id="entrance">
+    <h1 class="sr-only" data-i18n="access">Вход в клуб Crazy Rich</h1>
+    <div class="stage" aria-hidden="true">
+      <img src="assets/stage.webp" fetchpriority="high" class="backdrop" alt="">
+      <div class="light"></div>
+      <canvas id="dust"></canvas>
+    </div>
+    <div class="console">
+      <div class="machine">
+        <div class="reflection"></div>
+        <svg viewBox="0 0 1536 1024" class="cabinet" aria-hidden="true">
+          <defs>
+            <clipPath id="outline">
+              <path d="M32 973L39 902Q39 890 74 877Q45 866 42 824Q26 573 57 349Q62 311 89 297C140 84 461 22 738 22C1022 21 1312 94 1359 300Q1380 311 1384 355Q1409 621 1393 821Q1391 855 1363 878Q1405 880 1409 908L1416 973Q1416 993 1370 990H74Q29 990 32 973Z"/>
+            </clipPath>
+            <clipPath id="stick">
+              <path d="M1426 326L1465 326L1447 535L1411 531Z"/>
+            </clipPath>
+            <clipPath id="knob"><circle cx="1446" cy="272" r="67"/></clipPath>
+            <clipPath id="axle">
+              <path d="M1394 499Q1406 500 1410 518L1451 524C1473 526 1472 635 1452 644L1413 649Q1408 666 1395 669Z"/>
+            </clipPath>
+          </defs>
+          <image href="assets/machine.webp" width="1536" height="1024" clip-path="url(#outline)"/>
+          <g class="arm">
+            <image href="assets/machine.webp" width="1536" height="1024" clip-path="url(#stick)"/>
+          </g>
+          <image href="assets/machine.webp" width="1536" height="1024" clip-path="url(#axle)"/>
+          <g class="knob"><image href="assets/machine.webp" width="1536" height="1024" clip-path="url(#knob)"/></g>
+        </svg>
+        <div id="bulbs" aria-hidden="true"></div>
+        <div class="reels" aria-hidden="true">
+          <div class="reel"></div><div class="reel"></div><div class="reel"></div>
+        </div>
+        <button id="lever" type="submit" form="gate" aria-label="Потянуть рычаг"></button>
+      </div>
+
+      <form id="gate" novalidate>
+        <div class="field">
+          <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+          <input id="password" type="password" autocomplete="current-password" autocapitalize="none"
+            placeholder="Введите пароль" aria-label="Введите пароль" aria-describedby="status" required>
+          <button id="show-pass" type="button" aria-label="Показать пароль" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#eye"/><path class="strike" d="M3 3 21 21"/></svg>
+          </button>
+        </div>
+        <button class="cta" id="enter" type="submit" data-i18n="enter">Войти в клуб</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <footer class="entry-foot">
+      <span class="tagline" lang="en">Private club for people who play big</span>
+      <a class="tg" href="https://t.me/CRAZZZY_RICH" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#telegram"/></svg><span data-i18n="contact">Связаться с консьержем</span>
+      </a>
+    </footer>
+    <noscript>Для входа включите JavaScript в браузере.</noscript>
+  </main>
+
+  <main id="club" hidden>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="privateClub">Закрытый консьерж-клуб</p>
+        <h1 tabindex="-1"><span data-i18n="devil">Дьявол</span> <span data-i18n="works">работает</span> <span data-i18n="forYou">на вас.</span></h1>
+        <button data-contact="join" class="cta" data-i18n="join">Вступить в клуб</button>
+      </div>
+      <div class="bands" aria-hidden="true"></div>
+    </section>
+    <section id="services" class="services">
+      <h2 data-i18n="clubServices">Услуги клуба</h2>
+      <div class="showcase">
+        <div class="service-art" aria-hidden="true">
+          <div class="photo active" data-scene="jet"></div>
+          <div class="photo" data-scene="casino"></div>
+          <div class="photo" data-scene="auto"></div>
+          <div class="photo" data-scene="watch"></div>
+        </div>
+        <div class="offers"></div>
+      </div>
+    </section>
+    <section id="about" class="about">
+      <div class="about-copy">
+        <p class="eyebrow" data-i18n="about">О клубе</p>
+        <h2 data-i18n="big">Клуб тех, кто играет по-крупному.</h2>
+        <p data-i18n="how"></p>
+        <p data-i18n="process"></p>
+        <button class="cta" data-contact="join" data-i18n="join">Вступить в клуб</button>
+      </div>
+      <img src="assets/lucky-devil.svg" alt="">
+    </section>
+    <footer class="club-foot">
+      <a class="wordmark" href="#home" lang="en"><img src="assets/lucky-devil.svg" alt="">CRAZY RICH</a>
+      <a class="tg" href="https://t.me/CRAZZZY_RICH" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#telegram"/></svg>@CRAZZZY_RICH
+      </a>
+      <button data-logout data-i18n="exit">Выйти</button>
+    </footer>
+  </main>
+
+  <dialog id="contact" aria-labelledby="request-title">
+    <button class="dismiss" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <p class="eyebrow" data-i18n="personal">Личный консьерж</p>
+    <h2 id="request-title"></h2>
+    <form id="brief" action="https://t.me/CRAZZZY_RICH" method="get" target="_blank" rel="noopener noreferrer">
+      <label for="note" data-i18n="message">Сообщение консьержу</label>
+      <textarea id="note" name="text" rows="4" maxlength="800" required></textarea>
+      <p data-i18n="draft"></p>
+      <button class="cta" type="submit"><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg> <span data-i18n="open">Открыть Telegram</span></button>
+    </form>
+  </dialog>
+</body>
+</html>
